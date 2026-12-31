@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hindsight-basalt-affinity"
+version = "1.0.0"
+description = "Hindsight LLM-request extension that stamps Basalt x-session-id per operation for slot affinity"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Harrison Deng" }]
+keywords = ["hindsight", "basalt", "llm", "session-affinity", "kv-cache"]
+dependencies = ["hindsight-api>=1.4.1"]
+
+[project.urls]
+Homepage = "https://github.com/RealYHD/hindsight-basalt-affinity"
+Repository = "https://github.com/RealYHD/hindsight-basalt-affinity"
+Issues = "https://github.com/RealYHD/hindsight-basalt-affinity/issues"
+
+[tool.setuptools]
+py-modules = ["basalt_affinity"]
