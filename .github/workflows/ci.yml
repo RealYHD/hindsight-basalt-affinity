@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [master, develop]
+  pull_request:
+    branches: [master, develop]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      # The extension imports hindsight_api.extensions.llm_request at module
+      # load. Install the pinned Hindsight API from PyPI for the test run.
+      - name: Install Hindsight API (test dependency)
+        run: pip install 'hindsight-api>=1.4.1'
+
+      - name: Unit tests (stdlib unittest, no network)
+        run: python -m unittest discover -s tests -v
